@@ -213,6 +213,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                         </li>
                         <li>
                           <a
+                            href="/software"
+                            data-prefetch-route="software"
+                            onMouseEnter={() => prefetchRoute('software')}
+                            onFocus={() => prefetchRoute('software')}
+                            onTouchStart={() => prefetchRoute('software')}
+                            onClick={(e) => handleLinkClick(e, 'software')}
+                            className="text-[#e6e2f2] hover:text-white transition-colors cursor-pointer font-medium inline-block"
+                          >
+                            {isAr ? 'برامجنا وأنظمتنا' : 'Software & Systems'}
+                          </a>
+                        </li>
+                        <li>
+                          <a
                             href="/Pulse-OCTO-Company-Profile.pdf"
                             target="_blank"
                             rel="noopener noreferrer"

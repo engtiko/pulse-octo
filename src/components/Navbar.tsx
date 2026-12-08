@@ -110,6 +110,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: Briefcase,
     },
     {
+      id: 'software',
+      label: t('nav.software'),
+      icon: Cpu,
+    },
+    {
       id: 'blog',
       label: t('nav.blog'),
       icon: BookOpen,

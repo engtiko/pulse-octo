@@ -123,6 +123,7 @@ export const SECTION_OG_IMAGE_MAP: Record<string, string> = {
   'arms-3d-orbit': '/og/the-8-arms.jpg',
   'arms-3d-showcase': '/og/the-8-arms.jpg',
   portfolio: '/og/portfolio.jpg',
+  software: '/og/portfolio.jpg',
   projects: '/og/portfolio.jpg',
   work: '/og/portfolio.jpg',
   'case-studies': '/og/portfolio.jpg',

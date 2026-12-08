@@ -115,6 +115,17 @@ export const VIEW_SEO_DATA: Record<string, ViewSEOMetadata> = {
     ogImageAltEn: 'Pulse OCTO Portfolio & Brand Case Studies',
     ogType: 'website',
   },
+  software: {
+    titleAr: 'برامجنا وأنظمتنا | Pulse OCTO — CRM وكاشير وحضور وعيادات ومبيعات',
+    titleEn: 'Our Software & Systems | CRM, POS, Attendance, Clinic OS | Pulse OCTO',
+    descAr: 'اكتشف أنظمة Pulse OCTO الجاهزة: CRM والكتالوج الرقمي، Sales-OS للمبيعات بالذكاء الاصطناعي، الكاشير الذكي، الحضور والانصراف ضد Fake GPS، Clinic OS، والمنصات التفاعلية.',
+    descEn: 'Explore Pulse OCTO ready systems: CRM & digital catalog, AI Sales-OS, smart POS, anti-spoofing attendance, Clinic OS and interactive platforms.',
+    canonicalPath: '/software',
+    ogImagePath: '/og/portfolio.jpg',
+    ogImageAltAr: 'برامج وأنظمة Pulse OCTO',
+    ogImageAltEn: 'Pulse OCTO Software & Systems',
+    ogType: 'website',
+  },
   blog: {
     titleAr: 'المدونة والرؤى الرقمية | Pulse OCTO — وكالة تسويق رقمي وحلول تقنية متكاملة',
     titleEn: 'Digital Insights & Growth Playbooks | Pulse OCTO Blog',
@@ -347,6 +358,7 @@ export function resolveViewFromUrlOrSlug(rawInput: string): string {
   if (token === 'eight-arms' || token === 'arms-3d-orbit' || token === 'arms-3d-showcase') return 'the-8-arms';
   if (token === 'work' || token === 'case-studies' || token === 'projects' || token === 'portfolio-section' || token === 'trust-partners-section') return 'portfolio';
   if (token === 'insights' || token === 'insights-section') return 'blog';
+  if (token === 'systems' || token === 'products-software') return 'software';
   if (token === 'faq' || token === 'faq-section-wrapper' || token === 'wizard-section' || token === 'roi-calculator') return 'contact';
   if (
     token === 'card' ||

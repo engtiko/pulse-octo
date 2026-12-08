@@ -37,6 +37,7 @@ const EightArmsPage = React.lazy(pageChunkLoaders['the-8-arms']);
 const ServicesPage = React.lazy(pageChunkLoaders['services']);
 const PortfolioPage = React.lazy(pageChunkLoaders['portfolio']);
 const BlogPage = React.lazy(pageChunkLoaders['blog']);
+const SoftwarePage = React.lazy(pageChunkLoaders['software']);
 const ContactPage = React.lazy(pageChunkLoaders['contact']);
 const DigitalBusinessCardPage = React.lazy(pageChunkLoaders['card']);
 const LegalPage = React.lazy(() =>
@@ -120,6 +121,7 @@ function getPageFromPathname(): string {
   if (CLEAN_ARM_SLUG_TO_ID[routeToken] || routeToken.match(/^(?:arm|service)-(\d+)$/i)) return 'the-8-arms';
   if (routeToken === 'portfolio' || routeToken === 'projects') return 'portfolio';
   if (routeToken === 'blog' || routeToken === 'insights') return 'blog';
+  if (routeToken === 'software' || routeToken === 'systems' || routeToken === 'products-software') return 'software';
   if (routeToken === 'contact') return 'contact';
   if (routeToken === 'privacy' || routeToken === 'privacy-policy') return 'privacy';
   if (routeToken === 'terms' || routeToken === 'terms-of-service' || routeToken === 'legal') return 'terms';
@@ -511,6 +513,13 @@ export default function App() {
 
               {currentPage === 'blog' && (
                 <BlogPage
+                  onNavigate={handleNavigate}
+                  onOpenConsultation={handleOpenConsultation}
+                />
+              )}
+
+              {currentPage === 'software' && (
+                <SoftwarePage
                   onNavigate={handleNavigate}
                   onOpenConsultation={handleOpenConsultation}
                 />

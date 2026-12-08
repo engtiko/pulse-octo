@@ -57,6 +57,7 @@ export const pageChunkLoaders = {
   'services': importWithRetry(() => import('../pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))),
   'portfolio': importWithRetry(() => import('../pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))),
   'blog': importWithRetry(() => import('../pages/BlogPage').then((m) => ({ default: m.BlogPage }))),
+  'software': importWithRetry(() => import('../pages/SoftwarePage').then((m) => ({ default: m.SoftwarePage }))),
   'contact': importWithRetry(() => import('../pages/ContactPage').then((m) => ({ default: m.ContactPage }))),
   'card': importWithRetry(() => import('../pages/DigitalBusinessCardPage').then((m) => ({ default: m.DigitalBusinessCardPage }))),
 } as const;
@@ -74,6 +75,9 @@ const ROUTE_TO_CHUNK_KEY: Record<string, keyof typeof pageChunkLoaders> = {
   'projects': 'portfolio',
   'blog': 'blog',
   'insights': 'blog',
+  'software': 'software',
+  'systems': 'software',
+  'products-software': 'software',
   'contact': 'contact',
   'card': 'card',
   'vcard': 'card',

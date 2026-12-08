@@ -14,6 +14,7 @@ export const TRANSLATIONS: Translations = {
   'nav.whoWeAre': { ar: 'عن الوكالة', en: 'Who We Are' },
   'nav.arms': { ar: 'منظومة الـ 8 أذرع', en: 'The 8 Arms' },
   'nav.portfolio': { ar: 'مشاريعنا', en: 'Projects' },
+  'nav.software': { ar: 'برامجنا', en: 'Software' },
   'nav.blog': { ar: 'المدونة', en: 'Blog' },
   'nav.contact': { ar: 'تواصل معنا', en: 'Contact' },
   'nav.cta': { ar: 'ابدأ نبض مشروعك', en: 'Ignite Your Pulse' },
