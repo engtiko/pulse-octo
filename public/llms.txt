@@ -8,10 +8,11 @@ Pulse OCTO is an integrated Egyptian digital agency headquartered in Benha, Qaly
 
 - [Homepage (Arabic / RTL)](https://www.pulseocto.com/): Main landing experience and overview of the 8-Arm digital growth system.
 - [Homepage (Markdown)](https://www.pulseocto.com/index.md): Clean token-efficient Markdown representation of the homepage.
-- [About Pulse OCTO (من نحن)](https://www.pulseocto.com/about): Brand philosophy, leadership, and integrated agency methodology.
+- [Who We Are (من نحن)](https://www.pulseocto.com/who-we-are): Brand philosophy, leadership, and integrated agency methodology.
 - [The 8 Arms (منظومة الأذرع الثمانية)](https://www.pulseocto.com/the-8-arms): Deep dive into how all eight disciplines connect into one system.
 - [Services (الخدمات المتكاملة)](https://www.pulseocto.com/services): Complete breakdown of agency capabilities.
 - [Portfolio (معرض الأعمال)](https://www.pulseocto.com/portfolio): Selected real client case studies and visual brand systems.
+- [Software & SaaS Systems (برامجنا وأنظمتنا)](https://www.pulseocto.com/software): Ready-to-deploy enterprise software products (CRM, Sales-OS, Smart POS, Field Attendance, Clinic OS, Interactive Web Suite).
 - [Insights & Blog (الرؤى والمدونة)](https://www.pulseocto.com/blog): Articles on brand building, performance marketing, e-commerce, and SEO.
 - [Contact Us (تواصل معنا)](https://www.pulseocto.com/contact): Direct consultation request form and contact channels.
 - [Privacy Policy (سياسة الخصوصية)](https://www.pulseocto.com/privacy): Data protection, asset ownership, and NDA commitments.
@@ -27,6 +28,15 @@ Pulse OCTO is an integrated Egyptian digital agency headquartered in Benha, Qaly
 6. [06 Brand Strategy & Market Research](https://www.pulseocto.com/brand-strategy): Market and competitor research, brand positioning, customer journeys, and go-to-market planning.
 7. [07 Content Creation & Copywriting](https://www.pulseocto.com/content-creation): Conversion copywriting, creative content systems, commercial scripts, and editorial storytelling.
 8. [08 SEO & Growth Optimization](https://www.pulseocto.com/seo-growth): Technical & on-page SEO, conversion rate optimization (CRO), GA4, and server-side tracking (CAPI).
+
+## Pulse OCTO Software & SaaS Suite (https://www.pulseocto.com/software)
+
+1. **Enterprise CRM, Field Sales & Digital Catalog**: 360° customer profiles, printable PDF product catalog, VAT/discount quotations, invoices & partial collections, GPS field visits, suppliers/shipping, and audit log.
+2. **Sales-OS (AI-Powered Sales Operating System)**: Visual deal pipeline, multi-division workspaces, Gemini AI lead scoring & follow-up copilot, and instant Excel import/export.
+3. **Smart Cloud & Offline POS (Cashier & Inventory)**: Camera barcode scanning, precision scale weight pricing, expiry/low-stock alerts, WhatsApp digital receipts & credit reminders, and automated net-profit P&L.
+4. **Smart Field Attendance & Anti-Spoofing HR System**: Native Fake-GPS/Root/Mock detection, live-only camera with server timestamp/GPS watermark, hardware device binding, encrypted offline mode, and Excel/PDF payroll reports.
+5. **Clinic OS**: Smart medical appointment scheduling, live waiting room queue, electronic medical records (EMR), branded prescriptions, and automated WhatsApp patient reminders.
+6. **Interactive Web Ecosystems & ROI Tools**: Digital maturity assessment engine, project scope & ROI estimator wizard, interactive rental/product catalogs, smart digital business cards, and luxury event PWAs.
 
 ## Selected Portfolio Clients
 

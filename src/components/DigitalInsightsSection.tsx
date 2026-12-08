@@ -48,8 +48,30 @@ export const DigitalInsightsSection: React.FC<DigitalInsightsSectionProps> = Rea
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showOnlyBookmarked, setShowOnlyBookmarked] = useState<boolean>(false);
 
-  // Active modal state
-  const [activeModalInsight, setActiveModalInsight] = useState<InsightItem | null>(null);
+  // Active modal state (initialized from /blog/<slug> deep link when visited directly)
+  const [activeModalInsight, setActiveModalInsight] = useState<InsightItem | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const m = window.location.pathname.replace(/^\/+|\/+$/g, '').match(/^blog\/([a-z0-9-]+)$/i);
+    if (!m) return null;
+    return RAW_INSIGHTS.find((it) => it.slug.toLowerCase() === m[1].toLowerCase()) || null;
+  });
+
+  // Sync clean /blog/<slug> URL when opening/closing an article on the Blog page
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const pathClean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    const onBlogRoute = pathClean === 'blog' || pathClean === 'insights' || pathClean.startsWith('blog/');
+    if (!onBlogRoute) return;
+    const targetPath = activeModalInsight ? `/blog/${activeModalInsight.slug}` : '/blog';
+    if (window.location.pathname !== targetPath) {
+      window.history.replaceState({}, '', targetPath);
+      window.dispatchEvent(
+        new CustomEvent('pulse-octo:section-change', {
+          detail: { section: activeModalInsight ? `blog/${activeModalInsight.slug}` : 'blog' },
+        })
+      );
+    }
+  }, [activeModalInsight]);
 
   // Local storage bookmarks & likes state
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => {
@@ -138,10 +160,11 @@ export const DigitalInsightsSection: React.FC<DigitalInsightsSectionProps> = Rea
     }));
   }, []);
 
-  // Share link handler
+  // Share link handler (always copies canonical /blog/<slug> article URL)
   const handleShare = useCallback((insight: InsightItem) => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+      const shareUrl = `${window.location.origin}/blog/${insight.slug}`;
+      navigator.clipboard.writeText(shareUrl);
       setShareToastId(insight.id);
       setTimeout(() => {
         setShareToastId(null);

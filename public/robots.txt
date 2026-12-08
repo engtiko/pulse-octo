@@ -10,5 +10,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 # Markdown homepage: https://www.pulseocto.com/index.md
 # MCP Server Card: https://www.pulseocto.com/.well-known/mcp/server-card.json
 
-Host: https://www.pulseocto.com
 Sitemap: https://www.pulseocto.com/sitemap.xml

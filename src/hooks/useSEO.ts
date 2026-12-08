@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { RAW_INSIGHTS } from '../data/insightsData';
 import {
   DEFAULT_SITE_URL,
   generateSingleArmServiceSchema,
@@ -250,10 +251,10 @@ export const VIEW_SEO_DATA: Record<string, ViewSEOMetadata> = {
     ogType: 'website',
   },
   'arm-3': {
-    titleAr: 'تصميم وبرمجة المواقع المخصصة وتطوير المتاجر الإلكترونية (Custom Web & E-commerce Development) | وكالة Pulse OCTO للتسويق الرقمي والحلول المتكاملة',
-    titleEn: 'Custom Web & E-commerce Development | Pulse OCTO Digital Agency',
-    descAr: 'نحن لا نقتصر على منصات التجارة الإلكترونية الجاهزة فحسب، بل نصمم ونبرمج المواقع وتطبيقات الويب والمتاجر الإلكترونية المخصصة (Custom Development) بالكامل للشركات والعلامات التجارية من الصفر. نقدم حلول برمجة متكاملة وتخصيص احترافي (Customization) يلبى كافة الاحتياجات المعقدة بعيداً عن القوالب التقليدية، مع إدارة البنية التحتية والدومينات وربط بوابات الدفع وشحن المتاجر (سلة، زد، Shopify Plus، وووكومرس) بجودة عالمية وسرعة فائقة تضمن تفوقك الرقمي.',
-    descEn: 'We do not limit ourselves to ready-made e-commerce platforms; we design and develop fully custom websites, web applications, and e-commerce stores from scratch for companies and brands. We deliver end-to-end development and advanced customization beyond traditional templates, managing infrastructure, domains, payment gateways, and shipping integrations (Salla, Zid, Shopify Plus, WooCommerce) with world-class quality and ultra-fast performance.',
+    titleAr: '03 برمجة المواقع والمتاجر الإلكترونية | وكالة Pulse OCTO',
+    titleEn: '03 Custom Web & E-Commerce Development | Pulse OCTO Agency',
+    descAr: 'تصميم وبرمجة المواقع المخصصة وتطبيقات الويب والمتاجر الإلكترونية (Shopify، سلة، زد، WooCommerce) بسرعة فائقة وربط بوابات الدفع والشحن لعلامتك التجارية.',
+    descEn: 'Custom website, web app, and high-converting e-commerce store development (Shopify Plus, Salla, Zid, WooCommerce) with payment and shipping integration.',
     canonicalPath: '/web-ecommerce',
     ogImagePath: '/og/arm-3.jpg',
     ogImageAltAr: '03 تصميم وبرمجة المواقع والمتاجر الإلكترونية - Pulse OCTO',
@@ -327,6 +328,20 @@ VIEW_SEO_DATA['digital-products'] = VIEW_SEO_DATA['arm-5'];
 VIEW_SEO_DATA['brand-strategy'] = VIEW_SEO_DATA['arm-6'];
 VIEW_SEO_DATA['content-creation'] = VIEW_SEO_DATA['arm-7'];
 VIEW_SEO_DATA['seo-growth'] = VIEW_SEO_DATA['arm-8'];
+
+for (const item of RAW_INSIGHTS) {
+  VIEW_SEO_DATA[`blog/${item.slug}`] = {
+    titleAr: `${item.titleAr} | مدونة Pulse OCTO`,
+    titleEn: `${item.titleEn} | Pulse OCTO Blog`,
+    descAr: item.excerptAr,
+    descEn: item.excerptEn,
+    canonicalPath: `/blog/${item.slug}`,
+    ogImagePath: '/og/blog.jpg',
+    ogImageAltAr: item.titleAr,
+    ogImageAltEn: item.titleEn,
+    ogType: 'article',
+  };
+}
 
 /**
  * Normalizes any URL, pathname, or route slug (e.g. "https://www.pulseocto.com/portfolio", "/branding", "arm-3")

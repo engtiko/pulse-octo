@@ -1,122 +1,196 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Home Page -->
   <url>
     <loc>https://www.pulseocto.com/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.pulseocto.com/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/" />
   </url>
-
-  <!-- The 8 Integrated Arms (Official Order 01 to 08) -->
-  <!-- 01 الهوية وبناء العلامة (arm-1) -->
   <url>
     <loc>https://www.pulseocto.com/branding</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/branding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/branding" />
   </url>
-  <!-- 02 التسويق الرقمي والإعلانات الممولة (arm-2) -->
   <url>
     <loc>https://www.pulseocto.com/digital-marketing</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/digital-marketing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/digital-marketing" />
   </url>
-  <!-- 03 تصميم وبرمجة المواقع المخصصة وتطوير المتاجر الإلكترونية (Custom Web & E-commerce Development): نحن لا نقتصر على منصات التجارة الإلكترونية الجاهزة فحسب، بل نصمم ونبرمج المواقع وتطبيقات الويب والمتاجر الإلكترونية المخصصة (Custom Development) بالكامل للشركات والعلامات التجارية من الصفر. نقدم حلول برمجة متكاملة وتخصيص احترافي (Customization) يلبى كافة الاحتياجات المعقدة بعيداً عن القوالب التقليدية، مع إدارة البنية التحتية والدومينات وربط بوابات الدفع وشحن المتاجر (سلة، زد، Shopify Plus، وووكومرس) بجودة عالمية وسرعة فائقة تضمن تفوقك الرقمي. -->
   <url>
     <loc>https://www.pulseocto.com/web-ecommerce</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/web-ecommerce" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/web-ecommerce" />
   </url>
-  <!-- 04 الاستوديو والإنتاج الإبداعي (arm-4) -->
   <url>
     <loc>https://www.pulseocto.com/creative-studio</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/creative-studio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/creative-studio" />
   </url>
-  <!-- 05 المنتجات والحلول الرقمية (arm-5) -->
   <url>
     <loc>https://www.pulseocto.com/digital-products</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/digital-products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/digital-products" />
   </url>
-  <!-- 06 الاستراتيجية ودراسة السوق (arm-6) -->
   <url>
     <loc>https://www.pulseocto.com/brand-strategy</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/brand-strategy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/brand-strategy" />
   </url>
-  <!-- 07 صناعة المحتوى والكتابة الإعلانية (arm-7) -->
   <url>
     <loc>https://www.pulseocto.com/content-creation</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/content-creation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/content-creation" />
   </url>
-  <!-- 08 النمو وتصدر محركات البحث (arm-8) -->
   <url>
     <loc>https://www.pulseocto.com/seo-growth</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
-  </url>
-
-  <!-- Core Agency Pages -->
-  <url>
-    <loc>https://www.pulseocto.com/the-8-arms</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/seo-growth" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/seo-growth" />
   </url>
   <url>
-    <loc>https://www.pulseocto.com/services</loc>
-    <lastmod>2026-10-22</lastmod>
+    <loc>https://www.pulseocto.com/software</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.pulseocto.com/portfolio</loc>
-    <lastmod>2026-10-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/software" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/software" />
   </url>
   <url>
     <loc>https://www.pulseocto.com/who-we-are</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/who-we-are" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/who-we-are" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/the-8-arms</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/the-8-arms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/the-8-arms" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/services</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/services" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/portfolio</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/portfolio" />
   </url>
   <url>
     <loc>https://www.pulseocto.com/blog</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/ai-creative-scaling-ugc</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/ai-creative-scaling-ugc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/ai-creative-scaling-ugc" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/meta-tiktok-capi-protocol</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/meta-tiktok-capi-protocol" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/meta-tiktok-capi-protocol" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/salla-zid-cro-architecture</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/salla-zid-cro-architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/salla-zid-cro-architecture" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/tiktok-vs-meta-algo-shift</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/tiktok-vs-meta-algo-shift" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/tiktok-vs-meta-algo-shift" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/brand-psychology-premium-pricing</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/brand-psychology-premium-pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/brand-psychology-premium-pricing" />
+  </url>
+  <url>
+    <loc>https://www.pulseocto.com/blog/omnichannel-retention-retargeting</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/blog/omnichannel-retention-retargeting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/blog/omnichannel-retention-retargeting" />
   </url>
   <url>
     <loc>https://www.pulseocto.com/contact</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/contact" />
   </url>
   <url>
     <loc>https://www.pulseocto.com/privacy</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/privacy" />
   </url>
   <url>
     <loc>https://www.pulseocto.com/terms</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.pulseocto.com/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pulseocto.com/terms" />
   </url>
 </urlset>

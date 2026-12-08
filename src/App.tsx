@@ -120,7 +120,7 @@ function getPageFromPathname(): string {
   if (routeToken === 'the-8-arms' || routeToken === 'eight-arms' || routeToken === 'arms') return 'the-8-arms';
   if (CLEAN_ARM_SLUG_TO_ID[routeToken] || routeToken.match(/^(?:arm|service)-(\d+)$/i)) return 'the-8-arms';
   if (routeToken === 'portfolio' || routeToken === 'projects') return 'portfolio';
-  if (routeToken === 'blog' || routeToken === 'insights') return 'blog';
+  if (routeToken === 'blog' || routeToken === 'insights' || routeToken.startsWith('blog/')) return 'blog';
   if (routeToken === 'software' || routeToken === 'systems' || routeToken === 'products-software') return 'software';
   if (routeToken === 'contact') return 'contact';
   if (routeToken === 'privacy' || routeToken === 'privacy-policy') return 'privacy';
@@ -391,10 +391,15 @@ export default function App() {
   }, [handleNavigate]);
 
   // Centralized dynamic SEO management based on active view/arm and language in real time
+  const activePathToken = getActiveRouteToken();
+  const effectiveRouteKey =
+    currentPage === 'blog' && activePathToken.startsWith('blog/')
+      ? activePathToken
+      : currentPage;
   const currentSection = standaloneArm
     ? `arm-${standaloneArm.id}`
-    : activeSubSection || currentPage;
-  const canonicalRouteKey = standaloneArm ? `arm-${standaloneArm.id}` : currentPage;
+    : activeSubSection || effectiveRouteKey;
+  const canonicalRouteKey = standaloneArm ? `arm-${standaloneArm.id}` : effectiveRouteKey;
   const pageCanonicalUrl = getCanonicalUrlForView(canonicalRouteKey);
   useSEO(currentSection, { canonicalUrl: pageCanonicalUrl });
 

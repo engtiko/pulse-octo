@@ -28,8 +28,11 @@ AddType application/json .json
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
+  # 2b. Clean 301 Redirect from /about to canonical /who-we-are
+  RewriteRule ^about/?$ https://www.pulseocto.com/who-we-are [L,R=301,NC]
+
   # 3. Rewrite ONLY known SPA routes to /index.html (unknown routes fall through to real HTTP 404)
-  RewriteRule ^(home|who-we-are|about|the-8-arms|eight-arms|arms|services|our-services|portfolio|projects|blog|insights|contact|privacy|terms|card|vcard|tarek|ceo|id|business-card|branding|digital-marketing|marketing|web-ecommerce|creative-studio|studio|digital-products|brand-strategy|strategy|content-creation|content|seo-growth|growth|arm-[1-8]|service-[1-8]|software|systems|products-software|studio-admin)/?$ /index.html [L,NC]
+  RewriteRule ^(home|who-we-are|the-8-arms|eight-arms|arms|services|our-services|portfolio|projects|blog|blog/[a-z0-9-]+|insights|contact|privacy|terms|card|vcard|tarek|ceo|id|business-card|branding|digital-marketing|marketing|web-ecommerce|creative-studio|studio|digital-products|brand-strategy|strategy|content-creation|content|seo-growth|growth|arm-[1-8]|service-[1-8]|software|systems|products-software|studio-admin)/?$ /index.html [L,NC]
 </IfModule>
 
 # Enable Brotli & Gzip / Deflate Compression for Faster Transfer & SEO Core Web Vitals
