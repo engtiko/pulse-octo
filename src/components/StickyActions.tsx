@@ -20,6 +20,7 @@ import {
   Download,
   Smartphone,
   PlusSquare,
+  Cpu,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
@@ -100,6 +101,14 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
           message: arabic
             ? 'مرحباً فريق Pulse OCTO،\nأود الحصول على عرض سعر سريع (Quick Quote) لباقات الأذرع الرقمية الـ 8 (التسويق، البرمجة، أو بناء الهوية والتصميم).\nأرجو تزويدي بالباقات والأسعار المتاحة لمشروعي.'
             : 'Hello Pulse OCTO Team,\nI would like to request a Quick Quote for your 8 Arms digital services (Digital Marketing, Web/Tech Development, or Branding).\nPlease share the packages and pricing details for my project.'
+        };
+      case 'software':
+        return {
+          title: arabic ? 'ديمو حي: أنظمة Pulse OCTO' : 'Live Demo: Software Suite',
+          badge: arabic ? 'برامج وأنظمة' : 'Software',
+          message: arabic
+            ? 'مرحباً فريق Pulse OCTO،\nتصفحت منظومة البرامج والأنظمة السحابية الجاهزة (CRM / Sales-OS / POS / العيادات / الحضور الذكي)، وأرغب في حجز عرض تجريبي حي (Live Demo) ومعرفة باقات التخصيص والتشغيل.'
+            : 'Hello Pulse OCTO Team,\nI explored your ready-to-deploy software systems (CRM / Sales-OS / POS / Clinic OS / Smart Attendance) and would like to book a Live Demo and get customization pricing.'
         };
       case 'portfolio':
         return {
@@ -355,24 +364,11 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
 
       {/* 
         =========================================================
-        3. MOBILE FLOATING ACTIONS (Left: Quick Hub & PWA Install · Right: WhatsApp)
-        Subtle, low-profile dark controls
+        3. MOBILE FLOATING ACTIONS (Left: Quick Hub · Right: WhatsApp)
+        Decluttered single left/right pair — PWA Install lives cleanly inside Quick Hub
         =========================================================
       */}
       <div className="md:hidden fixed bottom-[68px] left-3 sm:left-4 z-40 flex flex-col gap-2 pointer-events-none">
-        {!isInstalled && (
-          <button
-            type="button"
-            onClick={() => handleInstallApp('mobile_floating')}
-            id="sticky-pwa-install-mobile"
-            className="group flex items-center justify-center w-10 h-10 rounded-full bg-[#0d0a18]/92 border border-purple-500/40 text-purple-200 shadow-[0_6px_18px_rgba(0,0,0,0.8)] backdrop-blur-xl active:scale-95 transition-all cursor-pointer pointer-events-auto touch-manipulation select-none"
-            aria-label={isAr ? 'تثبيت تطبيق Pulse OCTO' : 'Install Pulse OCTO App'}
-            title={isAr ? 'تثبيت تطبيق Pulse OCTO' : 'Install Pulse OCTO App'}
-          >
-            <Download className="w-4 h-4 text-purple-300 relative z-10 pointer-events-none" />
-          </button>
-        )}
-
         <button
           type="button"
           onClick={() => {
@@ -414,8 +410,8 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
           {[
             { id: 'home', label: isAr ? 'الرئيسية' : 'Home', icon: Home },
             { id: 'the-8-arms', label: isAr ? 'الـ 8 أذرع' : '8 Arms', icon: Layers },
+            { id: 'software', label: isAr ? 'برامجنا' : 'Software', icon: Cpu },
             { id: 'portfolio', label: isAr ? 'الأعمال' : 'Works', icon: Briefcase },
-            { id: 'who-we-are', label: isAr ? 'عن الوكالة' : 'About', icon: Users },
             { id: 'contact', label: isAr ? 'تواصل' : 'Contact', icon: CalendarCheck },
           ].map((item) => {
             const isActive = currentPage === item.id;
@@ -454,8 +450,8 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
                 </div>
 
                 <span
-                  className={`relative z-10 text-[10px] sm:text-[11px] mt-1 truncate leading-none ${
-                    isActive ? 'text-white font-semibold' : 'text-zinc-400'
+                  className={`relative z-10 text-[11px] sm:text-xs mt-1 truncate leading-none ${
+                    isActive ? 'text-white font-semibold' : 'text-zinc-300'
                   }`}
                 >
                   {item.label}
@@ -676,12 +672,13 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
                 </div>
                 <div className="grid grid-cols-3 gap-1.5">
                   {[
-                    { id: 'home', label: isAr ? 'الرئيسية' : 'Home', icon: Home },
-                    { id: 'who-we-are', label: isAr ? 'عن الوكالة' : 'About', icon: Users },
-                    { id: 'the-8-arms', label: isAr ? 'الـ 8 أذرع' : '8 Arms', icon: Layers },
-                    { id: 'portfolio', label: isAr ? 'الأعمال' : 'Works', icon: Briefcase },
-                    { id: 'blog', label: isAr ? 'المدونة' : 'Blog', icon: BookOpen },
-                    { id: 'contact', label: isAr ? 'تواصل' : 'Contact', icon: Mail },
+                    { id: 'home', label: isAr ? 'الرئيسية' : 'Home', icon: Home, spanFull: false },
+                    { id: 'the-8-arms', label: isAr ? 'الـ 8 أذرع' : '8 Arms', icon: Layers, spanFull: false },
+                    { id: 'portfolio', label: isAr ? 'الأعمال' : 'Works', icon: Briefcase, spanFull: false },
+                    { id: 'who-we-are', label: isAr ? 'عن الوكالة' : 'About', icon: Users, spanFull: false },
+                    { id: 'blog', label: isAr ? 'المدونة' : 'Blog', icon: BookOpen, spanFull: false },
+                    { id: 'contact', label: isAr ? 'تواصل' : 'Contact', icon: Mail, spanFull: false },
+                    { id: 'software', label: isAr ? 'برامجنا والأنظمة الجاهزة (6 أنظمة)' : 'Ready Software Suite (6 Systems)', icon: Cpu, spanFull: true },
                   ].map((navItem) => {
                     const isCur = currentPage === navItem.id;
                     const NavIcon = navItem.icon;
@@ -694,13 +691,17 @@ export const StickyActions: React.FC<StickyActionsProps> = ({
                         onFocus={() => prefetchRoute(navItem.id)}
                         onTouchStart={() => prefetchRoute(navItem.id)}
                         onClick={() => handleMobileNavClick(navItem.id)}
-                        className={`flex items-center justify-center gap-1.5 p-2 rounded-xl text-[10px] sm:text-[11px] font-semibold transition-all active:scale-95 cursor-pointer min-h-[38px] ${
+                        className={`flex items-center justify-center gap-1.5 p-2 rounded-xl text-[11px] font-semibold transition-all active:scale-95 cursor-pointer min-h-[38px] ${
+                          navItem.spanFull ? 'col-span-3' : ''
+                        } ${
                           isCur
-                            ? 'bg-purple-600/20 text-white border border-purple-500/40'
+                            ? 'bg-purple-600/25 text-white border border-purple-500/45'
+                            : navItem.spanFull
+                            ? 'bg-purple-500/12 text-purple-100 hover:text-white border border-purple-400/30'
                             : 'bg-white/[0.03] text-zinc-300 hover:text-white border border-white/5'
                         }`}
                       >
-                        <NavIcon className={`w-3.5 h-3.5 ${isCur ? 'text-purple-300' : 'text-zinc-400'}`} />
+                        <NavIcon className={`w-3.5 h-3.5 ${isCur || navItem.spanFull ? 'text-purple-300' : 'text-zinc-400'}`} />
                         <span className="truncate">{navItem.label}</span>
                       </button>
                     );

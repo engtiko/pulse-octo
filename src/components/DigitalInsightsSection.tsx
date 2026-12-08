@@ -56,6 +56,22 @@ export const DigitalInsightsSection: React.FC<DigitalInsightsSectionProps> = Rea
     return RAW_INSIGHTS.find((it) => it.slug.toLowerCase() === m[1].toLowerCase()) || null;
   });
 
+  // Sync activeModalInsight on browser Back/Forward navigation across /blog and /blog/<slug>
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncFromUrl = () => {
+      const m = window.location.pathname.replace(/^\/+|\/+$/g, '').match(/^blog\/([a-z0-9-]+)$/i);
+      if (m) {
+        const found = RAW_INSIGHTS.find((it) => it.slug.toLowerCase() === m[1].toLowerCase()) || null;
+        setActiveModalInsight(found);
+      } else if (window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'blog') {
+        setActiveModalInsight(null);
+      }
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
+
   // Sync clean /blog/<slug> URL when opening/closing an article on the Blog page
   useEffect(() => {
     if (typeof window === 'undefined') return;

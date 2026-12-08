@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { LiquidGlassButton } from './LiquidGlassButton';
 import { ScrollReveal } from './ScrollReveal';
+import { captureLeadInBackground, buildDirectEmailFallbackUrl } from '../services/leadCaptureService';
 import {
   Phone,
   Mail,
@@ -80,6 +81,12 @@ export const HomeQuickContact: React.FC<HomeQuickContactProps> = ({ onNavigate }
     setIsSubmitting(true);
 
     try {
+      captureLeadInBackground({
+        source: 'quick-contact',
+        name: trimmedName,
+        phone: cleanPhone,
+        lang: isAr ? 'ar' : 'en',
+      });
       triggerCelebration();
       setIsSubmitted(true);
 
@@ -202,12 +209,17 @@ export const HomeQuickContact: React.FC<HomeQuickContactProps> = ({ onNavigate }
                     </LiquidGlassButton>
 
                     <LiquidGlassButton
-                      href="mailto:CEO@pulseOCTO.com"
+                      href={buildDirectEmailFallbackUrl(
+                        isAr ? `طلب تواصل سريع - ${name.trim()}` : `Quick Contact Request - ${name.trim()}`,
+                        isAr
+                          ? `الاسم: ${name.trim()}\nرقم الواتساب: ${whatsapp.trim()}\n\nأود التواصل لبدء مشروعي الرقمي مع Pulse OCTO.`
+                          : `Name: ${name.trim()}\nWhatsApp: ${whatsapp.trim()}\n\nI would like to connect regarding my project with Pulse OCTO.`
+                      )}
                       variant="secondary"
                       size="md"
                     >
                       <Mail className="w-4 h-4 text-[#c9b3ff]" />
-                      <span>CEO@pulseOCTO.com</span>
+                      <span>{isAr ? 'إرسال عبر البريد الرسمي' : 'Email: CEO@pulseOCTO.com'}</span>
                     </LiquidGlassButton>
 
                     <button

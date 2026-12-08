@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { getLocalizedServices } from '../data/agencyData';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
+import { captureLeadInBackground, buildDirectEmailFallbackUrl } from '../services/leadCaptureService';
 import {
   MessageCircle,
   Mail,
@@ -20,6 +21,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
   const { lang, t, isAr } = useLanguage();
   const toast = useToast();
   const services = getLocalizedServices(lang);
+  const readySoftwareLabel = isAr
+    ? 'أنظمة برمجية جاهزة (CRM / كاشير / عيادات / Sales-OS)'
+    : 'Ready Software Systems (CRM / POS / Clinic / Sales-OS)';
+  const selectableServiceTitles = [
+    ...services.map((srv) => srv.title),
+    readySoftwareLabel,
+  ];
 
   const [selectedServices, setSelectedServices] = useState<string[]>([
     isAr ? 'الهوية وبناء العلامة' : 'BRANDING'
@@ -89,6 +97,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
 
   const handleWhatsAppDirect = (e: React.FormEvent) => {
     e.preventDefault();
+    captureLeadInBackground({
+      source: 'contact-page',
+      name: contactName.trim(),
+      brandName: brandName.trim(),
+      phone: phone.trim(),
+      services: selectedServices,
+      budget,
+      details: details.trim(),
+      lang: isAr ? 'ar' : 'en',
+    });
     const message = getWhatsAppMessage();
     const url = `https://wa.me/201116066968?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
@@ -359,11 +377,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                       </button>
 
                       <a
-                        href={`mailto:CEO@pulseOCTO.com?subject=${encodeURIComponent(
+                        href={buildDirectEmailFallbackUrl(
                           isAr
                             ? `طلب استشارة رقمية - ${brandName || 'Pulse OCTO'}`
-                            : `Project Consultation Request - ${brandName || 'Pulse OCTO'}`
-                        )}&body=${encodeURIComponent(getWhatsAppMessage())}`}
+                            : `Project Consultation Request - ${brandName || 'Pulse OCTO'}`,
+                          getWhatsAppMessage()
+                        )}
                         className="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-[#0e0b18] hover:bg-purple-950/60 border border-white/15 hover:border-purple-500/40 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
                       >
                         <Mail className="w-4 h-4 text-purple-400" />
@@ -398,22 +417,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                         </label>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        {services.map((srv) => {
-                          const isSelected = selectedServices.includes(srv.title);
+                        {selectableServiceTitles.map((srvTitle, idx) => {
+                          const isSelected = selectedServices.includes(srvTitle);
+                          const isSoftwareChip = srvTitle === readySoftwareLabel;
                           return (
                             <button
                               type="button"
-                              key={srv.id}
-                              onClick={() => toggleService(srv.title)}
+                              key={`${idx}-${srvTitle}`}
+                              onClick={() => toggleService(srvTitle)}
                               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                                 isSelected
                                   ? 'bg-[#7c3aed] text-white border border-purple-400/50'
-                                  : 'bg-[#0c0a14] text-slate-400 hover:text-slate-200 border border-white/10'
+                                  : isSoftwareChip
+                                  ? 'bg-purple-950/35 text-purple-200 hover:text-white border border-purple-500/35'
+                                  : 'bg-[#0c0a14] text-slate-300 hover:text-white border border-white/10'
                               }`}
                               data-cursor="pointer"
                             >
                               {isSelected && '✓ '}
-                              {srv.title}
+                              {srvTitle}
                             </button>
                           );
                         })}

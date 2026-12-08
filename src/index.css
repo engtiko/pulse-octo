@@ -150,21 +150,46 @@ main {
   line-height: 1.65;
 }
 
-/* Hide browser side scrollbar completely across all browsers while keeping smooth scroll intact */
+/* Scrollbar behavior: sleek 6px Royal Amethyst scrollbar on Desktop, hidden on Mobile */
 html,
 body {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* Internet Explorer and Edge */
   background-color: #050308;
   color: #ffffff;
 }
 
-/* Chrome, Safari, Edge, Opera */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-  width: 0px;
-  background: transparent;
+@media (max-width: 767px) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0px;
+    background: transparent;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 82, 255, 0.55) #050308;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050308;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.55), rgba(128, 82, 255, 0.45));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(201, 179, 255, 0.85), rgba(128, 82, 255, 0.85));
+  }
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera in sub-containers */
@@ -668,7 +693,7 @@ html.light-mode .performance-monitor-box {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
   }
 
-  /* Center mobile header typography & CTAs vertically in the available space */
+  /* Center mobile header typography & CTAs vertically in the available space with natural RTL/LTR alignment */
   #hero-stage .hero-content-stage {
     flex: 1 1 auto !important;
     height: 100% !important;
@@ -678,7 +703,7 @@ html.light-mode .performance-monitor-box {
     flex-direction: column !important;
     justify-content: center !important;
     align-items: flex-start !important;
-    text-align: left !important;
+    text-align: start !important;
     padding-top: 0.75rem !important;
     padding-bottom: 0.75rem !important;
   }
@@ -694,6 +719,32 @@ html.light-mode .performance-monitor-box {
     font-size: clamp(0.65rem, 0.45rem + 1vw, 0.82rem) !important;
     line-height: clamp(1rem, 0.75rem + 1.2vw, 1.25rem) !important;
     letter-spacing: 0.16em !important;
+  }
+
+  /* Elevate mobile muted secondary copy contrast for effortless outdoor/OLED reading */
+  .text-zinc-400,
+  .text-slate-400 {
+    color: #c5bed6;
+  }
+}
+
+/* Accessibility: Respect OS Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-neon-pulse,
+  .animate-border-beam,
+  .animate-shimmer-sweep,
+  .animate-divider-glow {
+    animation: none !important;
   }
 }
 

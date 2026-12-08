@@ -31,6 +31,12 @@ const TrustPartnersSection = lazyWithRetry(() =>
 const CaseStudyShowcase = lazyWithRetry(() =>
   import('../components/CaseStudyShowcase').then((m) => ({ default: m.CaseStudyShowcase }))
 );
+const HomeSoftwareShowcase = lazyWithRetry(() =>
+  import('../components/HomeSoftwareShowcase').then((m) => ({ default: m.HomeSoftwareShowcase }))
+);
+const ImpactTestimonialsSection = lazyWithRetry(() =>
+  import('../components/ImpactTestimonialsSection').then((m) => ({ default: m.ImpactTestimonialsSection }))
+);
 const ProjectScopeWizard = lazyWithRetry(() =>
   import('../components/ProjectScopeWizard').then((m) => ({ default: m.ProjectScopeWizard }))
 );
@@ -162,6 +168,19 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <AnimatedGlowDivider variant="pulse" />
 
+          {/* 5.5 Ready-to-Deploy Enterprise Software & SaaS Suite Showcase (6 Systems) */}
+          <HomeSoftwareShowcase
+            onNavigate={onNavigate}
+            onSelectSystemForDemo={onSelectServiceForConsultation}
+          />
+
+          <AnimatedGlowDivider variant="pulse" />
+
+          {/* 5.8 Operational Metrics & Verified Sector Testimonials */}
+          <ImpactTestimonialsSection />
+
+          <AnimatedGlowDivider variant="pulse" />
+
           {/* 6. Teaser: المدونة والتحليلات (Digital Insights) — Luxury Frosted Glass Editorial Layout */}
           <ParallaxSection id="insights-section" range={24} className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <ParallaxLayer depth={0.65} maxShift={16}>
@@ -194,7 +213,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <motion.article
                     key={item.id}
                     variants={staggerItemVariants}
-                    onClick={() => onNavigate('blog')}
+                    onClick={() => onNavigate(`blog/${item.slug}`)}
                     className="group relative p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-white/[0.08] via-[#1e1035]/40 to-[#090612]/80 backdrop-blur-[12px] backdrop-saturate-[180%] [-webkit-backdrop-filter:blur(12px)_saturate(180%)] border border-white/[0.15] hover:border-[#c9b3ff]/50 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.22)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between overflow-hidden"
                   >
                     {/* Subsurface corner glow */}
@@ -220,7 +239,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {isAr ? item.titleAr : item.titleEn}
                       </h3>
 
-                      <p className="mt-3 text-xs sm:text-sm text-[#b0a8c2] line-clamp-3 leading-relaxed">
+                      <p className="mt-3 text-[13px] sm:text-sm text-[#cbc4dc] line-clamp-3 leading-relaxed">
                         {isAr ? item.excerptAr : item.excerptEn}
                       </p>
                     </div>

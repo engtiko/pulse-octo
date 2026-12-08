@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { ScrollHeaderReveal } from './ScrollReveal';
 import { LiquidGlassButton } from './LiquidGlassButton';
+import { captureLeadInBackground, buildDirectEmailFallbackUrl } from '../services/leadCaptureService';
 import {
   ShoppingBag,
   Building2,
@@ -22,6 +23,7 @@ import {
   CheckCircle2,
   Calendar,
   MessageCircle,
+  Mail,
   Copy,
   RotateCcw
 } from 'lucide-react';
@@ -92,10 +94,18 @@ export const ProjectScopeWizard: React.FC<ProjectScopeWizardProps> = ({
       {
         id: 'tech-platform',
         icon: Smartphone,
-        titleAr: 'منصة رقمية / تطبيق ويب',
-        titleEn: 'Digital Platform / SaaS',
+        titleAr: 'منصة رقمية / تطبيق ويب مخصص',
+        titleEn: 'Custom Digital Platform / Web App',
         descAr: 'تصميم تجربة مستخدم UX فائقة، نمو مستمر وتتبع بيانات دقيق',
         descEn: 'Superior product UX, product-led growth, and deep funnels',
+      },
+      {
+        id: 'ready-software',
+        icon: Cpu,
+        titleAr: 'نظام برمجي جاهز (CRM / كاشير / عيادات / Sales-OS)',
+        titleEn: 'Ready Enterprise Software (CRM / POS / Clinic / Sales-OS)',
+        descAr: 'تخصيص وتشغيل فوري لأنظمة Pulse OCTO السحابية بهوية شركتك خلال أيام',
+        descEn: 'Rapid white-label deployment of Pulse OCTO cloud systems within days',
       },
     ],
     []
@@ -659,6 +669,14 @@ I would like to discuss our launch roadmap and tailored quotation.`;
 
               <LiquidGlassButton
                 onClick={() => {
+                  captureLeadInBackground({
+                    source: 'scope-wizard',
+                    services: summaryData.selectedArmsTitles,
+                    budget: summaryData.budgetLabel,
+                    timeline: summaryData.targetTimelineTitle,
+                    details: summaryData.generatedNote,
+                    lang: isAr ? 'ar' : 'en',
+                  });
                   setCurrentStep(4);
                   if (onComplete) onComplete(summaryData);
                 }}
@@ -763,7 +781,22 @@ I would like to discuss our launch roadmap and tailored quotation.`;
                 <span>{isAr ? 'إرسال الملخص لواتساب وبدء النقاش' : 'Send Scope via WhatsApp'}</span>
               </LiquidGlassButton>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <LiquidGlassButton
+                  href={buildDirectEmailFallbackUrl(
+                    isAr
+                      ? `ملخص نطاق مشروع - ${summaryData.projectTypeTitle}`
+                      : `Project Scope Brief - ${summaryData.projectTypeTitle}`,
+                    summaryData.generatedNote
+                  )}
+                  variant="secondary"
+                  size="md"
+                  className="flex-1 justify-center"
+                >
+                  <Mail className="w-4 h-4 text-purple-300" />
+                  <span>{isAr ? 'إرسال بالإيميل' : 'Email Brief'}</span>
+                </LiquidGlassButton>
+
                 <LiquidGlassButton
                   onClick={handleCopySummary}
                   variant="secondary"

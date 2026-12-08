@@ -46,10 +46,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     offset: ['start start', 'end end'],
   });
 
-  // Subtle depth transition ONLY after the video finishes (0.58 -> 1.0) on Desktop
-  const stageScale = useTransform(scrollYProgress, [0, 0.58, 1], [1, 1, 0.96]);
-  const stageOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [1, 1, 0.35]);
-  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  // Subtle depth transition ONLY after the video finishes (0.68 -> 1.0) on Desktop
+  const stageScale = useTransform(scrollYProgress, [0, 0.68, 1], [1, 1, 0.96]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 1, 0.35]);
+  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
 
   // Smooth rAF loop to scrub video frames on Desktop
   const startScrubLoop = () => {
@@ -97,10 +97,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     rafIdRef.current = requestAnimationFrame(tick);
   };
 
-  // Map scroll progress (0 -> 0.58) to full video completion on Desktop only
+  // Map scroll progress (0 -> 0.68) to full video completion on Desktop only
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (isMobile) return;
-    const normalizedVideoProgress = Math.min(1, Math.max(0, latest / 0.58));
+    const normalizedVideoProgress = Math.min(1, Math.max(0, latest / 0.68));
     targetProgressRef.current = normalizedVideoProgress;
     startScrubLoop();
   });
@@ -228,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className={
         isMobile
           ? 'sticky top-[3.75rem] w-full h-auto mt-[3.75rem] select-none z-10 bg-[#030108] overflow-hidden'
-          : 'relative w-full md:h-[300dvh] lg:h-[320dvh] md:-mb-[100dvh] select-none z-10 bg-[#030108]'
+          : 'relative w-full md:h-[210dvh] lg:h-[220dvh] md:-mb-[95dvh] select-none z-10 bg-[#030108]'
       }
     >
       {/* Viewport Stage: Tightly framed 4:3 video stage on Mobile (matching reference crop), Sticky scroll-runway on Desktop */}
@@ -289,23 +289,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <source src="/videos/hero-scrub.mp4" type="video/mp4" />
           </video>
 
-          {/* Deep Contrast Vignettes to keep the visual balanced and seamless */}
+          {/* Deep Contrast Vignettes to keep typography crisp in both RTL and LTR */}
           <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#030108] via-transparent to-[#030108]/55 z-10" />
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#030108]/60 via-transparent to-[#030108]/35 z-10" />
+          <div
+            className={`absolute inset-0 pointer-events-none z-10 ${
+              isAr
+                ? 'bg-gradient-to-l from-[#030108]/80 via-[#030108]/35 to-[#030108]/25'
+                : 'bg-gradient-to-r from-[#030108]/75 via-[#030108]/30 to-[#030108]/25'
+            }`}
+          />
         </div>
 
         {/* 2. Top Header Clearance (Desktop only; mobile stage is framed directly below navbar) */}
         <div className="hidden sm:block w-full sm:h-24 lg:h-28 shrink-0 pointer-events-none" />
 
-        {/* 3. Central Brand Stage: Title & Call To Actions (Vertically Centered on Left) */}
+        {/* 3. Central Brand Stage: Title & Call To Actions (RTL-aware alignment & stronger value prop) */}
         <div
-          dir="ltr"
-          className="hero-content-stage relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 my-auto flex flex-col justify-center items-start text-left py-3 sm:py-6"
+          dir={isAr ? 'rtl' : 'ltr'}
+          className="hero-content-stage relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-16 my-auto flex flex-col justify-center items-start text-start py-3 sm:py-6"
         >
-          <div className="w-full max-w-2xl flex flex-col items-start text-left">
+          <div className="w-full max-w-2xl flex flex-col items-start text-start">
             {/* Title 1: Pulse Octo (Immediate paint for zero LCP/FCP delay) */}
             <p
-              className="hero-title-main text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white leading-none font-['Orbitron',sans-serif] text-left drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+              dir="ltr"
+              className="hero-title-main text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white leading-none font-['Orbitron',sans-serif] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
             >
               <span className="inline-block bg-gradient-to-r from-white via-zinc-100 to-purple-200 bg-clip-text text-transparent">
                 Pulse Octo
@@ -317,51 +324,60 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.75, ease: 'easeOut', delay: 0.12 }}
-              className="mt-1.5 sm:mt-3.5 flex items-center justify-start text-left"
+              className="mt-1 sm:mt-3 flex items-center justify-start"
             >
-              <span className="hero-title-sub font-['Orbitron',sans-serif] text-[10px] sm:text-base md:text-xl lg:text-2xl font-bold tracking-[0.16em] sm:tracking-[0.26em] text-purple-200/90 uppercase select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+              <span
+                dir="ltr"
+                className="hero-title-sub font-['Orbitron',sans-serif] text-[10px] sm:text-base md:text-lg lg:text-xl font-bold tracking-[0.16em] sm:tracking-[0.26em] text-purple-200/95 uppercase select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+              >
                 Your Digital Pulse
               </span>
             </motion.div>
 
-            {/* Semantic H1: Core Agency Value Proposition */}
+            {/* Semantic H1: Core Agency Value Proposition with elevated visual hierarchy */}
             <h1
-              dir={isAr ? 'rtl' : 'ltr'}
-              className="mt-2 sm:mt-3 text-xs sm:text-base md:text-lg font-bold text-zinc-200/90 leading-snug drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+              className="mt-2 sm:mt-4 text-[13.5px] sm:text-xl md:text-2xl lg:text-[26px] font-extrabold text-white leading-snug drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]"
             >
               {isAr
-                ? 'وكالة Pulse OCTO للتسويق الرقمي والحلول التقنية المتكاملة'
-                : 'Pulse OCTO Integrated Digital Marketing & Tech Solutions Agency'}
+                ? 'وكالة Pulse OCTO للتسويق الرقمي والأنظمة البرمجية المتكاملة'
+                : 'Pulse OCTO Integrated Digital Marketing & Enterprise Software Agency'}
             </h1>
+
+            <p className="hidden sm:block mt-2 text-xs sm:text-sm md:text-base font-medium text-[#d8d0ea] leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+              {isAr
+                ? '8 أذرع تسويقية وإبداعية + 6 أنظمة سحابية جاهزة (CRM • كاشير ومخزون • عيادات • Sales-OS) لنمو أعمالك.'
+                : '8 Creative & Growth Arms + 6 Ready SaaS Systems (CRM • POS • Clinic OS • Sales-OS) engineered to scale.'}
+            </p>
           </div>
 
-          {/* Action CTAs: Stacked on left on Mobile (matching screenshot), Row on Desktop */}
+          {/* Action CTAs: Clear Primary Conversion vs Secondary Discovery */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.22 }}
-            className="mt-4 sm:mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-center sm:justify-start gap-2.5 sm:gap-4 flex-wrap w-auto max-w-full z-30"
+            className="mt-3.5 sm:mt-7 flex flex-row items-center justify-start gap-2.5 sm:gap-4 flex-wrap w-auto max-w-full z-30"
           >
-            {/* Primary CTA: ابدأ نبض مشروعك (Liquid Glass Pill) */}
+            {/* Primary CTA: ابدأ مشروعك الآن -> Direct Consultation */}
             <MagneticButton strength={10} className="shrink-0">
               <LiquidGlassButton
                 id="hero-primary-cta"
-                onClick={onExplore}
-                className="text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3.5"
+                onClick={onOpenConsultation}
+                variant="primary"
+                className="text-xs sm:text-sm px-4 sm:px-7 py-2.5 sm:py-3.5 font-bold"
               >
-                <span>{isAr ? 'ابدأ نبض مشروعك' : 'Start Your Pulse'}</span>
+                <span>{isAr ? 'ابدأ مشروعك الآن' : 'Start Your Project'}</span>
               </LiquidGlassButton>
             </MagneticButton>
 
-            {/* Secondary CTA: تواصل معنا (Liquid Glass Pill) */}
+            {/* Secondary CTA: استكشف الأذرع وبرامجنا -> Smooth Scroll Discovery */}
             <MagneticButton strength={10} className="shrink-0">
               <LiquidGlassButton
                 id="hero-secondary-cta"
-                onClick={onOpenConsultation}
+                onClick={onExplore}
                 variant="secondary"
-                className="text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3.5"
+                className="text-xs sm:text-sm px-4 sm:px-7 py-2.5 sm:py-3.5"
               >
-                <span>{isAr ? 'تواصل معنا' : 'Contact Us'}</span>
+                <span>{isAr ? 'استكشف الأذرع وبرامجنا' : 'Explore Arms & Software'}</span>
               </LiquidGlassButton>
             </MagneticButton>
           </motion.div>

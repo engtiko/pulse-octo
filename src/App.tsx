@@ -339,20 +339,28 @@ export default function App() {
 
   // Handler to navigate across separate pages using clean URLs (no '#' hash)
   const handleNavigate = useCallback((pageId: string) => {
+    const cleanInput = pageId.replace(/^\/+|\/+$/g, '').trim();
+    const isBlogArticle = cleanInput.toLowerCase().startsWith('blog/');
+    const resolvedPage = isBlogArticle
+      ? 'blog'
+      : cleanInput === 'systems' || cleanInput === 'products-software'
+      ? 'software'
+      : cleanInput;
+
     setStandaloneArm(null);
-    setActiveSubSection(null);
-    setCurrentPage((prev) => {
-      if (prev !== pageId) {
-        setIsNavigating(true);
-      }
-      return pageId;
-    });
-    notifySectionChange(pageId);
-    if (pageId === 'home') {
+    setActiveSubSection(isBlogArticle ? cleanInput : null);
+    if (resolvedPage === 'home') {
       pushCleanUrl('/');
     } else {
-      pushCleanUrl(`/${pageId}`);
+      pushCleanUrl(`/${cleanInput}`);
     }
+    setCurrentPage((prev) => {
+      if (prev !== resolvedPage) {
+        setIsNavigating(true);
+      }
+      return resolvedPage;
+    });
+    notifySectionChange(cleanInput);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 

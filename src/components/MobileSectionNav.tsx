@@ -11,7 +11,8 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  Cpu
 } from 'lucide-react';
 
 interface SectionItem {
@@ -25,6 +26,7 @@ const SECTIONS: SectionItem[] = [
   { id: 'arms-3d-orbit', labelAr: 'الأذرع', labelEn: 'The Arms', icon: Sparkles },
   { id: 'trust-partners-section', labelAr: 'الشركاء', labelEn: 'Partners', icon: ShieldCheck },
   { id: 'portfolio-section', labelAr: 'الأعمال', labelEn: 'Portfolio', icon: Briefcase },
+  { id: 'software-section', labelAr: 'برامجنا', labelEn: 'Software', icon: Cpu },
   { id: 'insights-section', labelAr: 'المدونة', labelEn: 'Insights', icon: BookOpen },
   { id: 'wizard-section', labelAr: 'نطاق المشروع', labelEn: 'Scope Wizard', icon: Sliders },
 ];
