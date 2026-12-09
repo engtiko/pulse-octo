@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import posthog from 'posthog-js';
 
 declare global {
   interface Window {
@@ -27,6 +28,16 @@ const DEFAULT_GA_ID = metaEnv?.VITE_GA_MEASUREMENT_ID?.trim() || 'G-MR348F9WVB';
 
 const DEFAULT_PIXEL_ID = metaEnv?.VITE_META_PIXEL_ID?.trim() || '108492038492018';
 
+const capturePostHogEvent = (eventName: string, params: Record<string, unknown> = {}) => {
+  try {
+    if (posthog.__loaded) {
+      posthog.capture(eventName, params);
+    }
+  } catch {
+    // Analytics must never break the app
+  }
+};
+
 /**
  * Helper to dispatch custom events to both Google Analytics 4 and Meta Pixel
  */
@@ -36,6 +47,8 @@ export const trackConversionEvent = (
   metaStandardEvent?: string
 ) => {
   if (typeof window === 'undefined') return;
+
+  capturePostHogEvent(eventName, params);
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, params);
@@ -217,6 +230,8 @@ export const ConversionTracker: React.FC<ConversionTrackerProps> = ({
         page_path: `/${currentPage}`,
       };
 
+      capturePostHogEvent('eight_arm_opened', payload);
+
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'eight_arm_click', payload);
         window.gtag('event', 'select_content', {
@@ -309,6 +324,8 @@ export const ConversionTracker: React.FC<ConversionTrackerProps> = ({
           page_path: `/${currentPage}`,
         };
 
+        capturePostHogEvent('contact_action_clicked', payload);
+
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'contact_action_click', payload);
         }
@@ -328,6 +345,8 @@ export const ConversionTracker: React.FC<ConversionTrackerProps> = ({
         page_path: `/${currentPage}`,
         install_source: 'sticky_actions_pwa',
       };
+
+      capturePostHogEvent('pwa_app_installed', payload);
 
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'pwa_app_installed', payload);

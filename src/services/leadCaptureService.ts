@@ -1,4 +1,5 @@
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import posthog from 'posthog-js';
 import { db } from '../firebase';
 
 export interface CapturedLeadPayload {
@@ -35,6 +36,22 @@ export function captureLeadInBackground(payload: CapturedLeadPayload): void {
     localStorage.setItem(LOCAL_LEADS_KEY, JSON.stringify(nextList));
   } catch {
     // Ignore private-browsing storage quota errors
+  }
+
+  // Analytics: no name, phone or free-text details here; those are PII / user-entered content
+  try {
+    if (posthog.__loaded) {
+      posthog.capture('lead_submitted', {
+        source: payload.source,
+        lang: payload.lang,
+        services: payload.services,
+        service_count: payload.services?.length ?? 0,
+        budget: payload.budget,
+        timeline: payload.timeline,
+      });
+    }
+  } catch {
+    // Analytics must never break lead capture
   }
 
   try {

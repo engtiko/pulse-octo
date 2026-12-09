@@ -23,6 +23,7 @@ import {
   importFullStudioBackupJson,
 } from '../services/studioCloudService';
 import type { User } from 'firebase/auth';
+import posthog from 'posthog-js';
 import type {
   ProjectItem,
   StudioProjectOverride,
@@ -208,8 +209,21 @@ export const OwnerStudioDrawer: React.FC<OwnerStudioDrawerProps> = ({
   const [isAuthenticatingCloud, setIsAuthenticatingCloud] = useState(false);
 
   useEffect(() => {
+    let wasIdentified = false;
     const unsub = subscribeOwnerAuth((u) => {
       setFirebaseUser(u);
+      // Identify with the stable Firebase uid (covers login and session restore);
+      // email/name are person properties only. Reset only on a real sign-out.
+      if (u) {
+        posthog.identify(u.uid, {
+          ...(u.email ? { email: u.email } : {}),
+          ...(u.displayName ? { name: u.displayName } : {}),
+        });
+        wasIdentified = true;
+      } else if (wasIdentified) {
+        posthog.reset();
+        wasIdentified = false;
+      }
     });
     return () => unsub();
   }, []);

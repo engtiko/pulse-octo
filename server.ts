@@ -5,6 +5,11 @@ import fs from 'fs';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { PostHogMCP } from '@posthog/mcp';
+import { GoogleGenAI as PostHogGoogleGenAI } from '@posthog/ai/gemini';
+import { LoggerProvider, BatchLogRecordProcessor } from '@opentelemetry/sdk-logs';
+import { OTLPLogExporter } from '@opentelemetry/exporter-logs-otlp-http';
+import { resourceFromAttributes } from '@opentelemetry/resources';
 
 dotenv.config();
 
@@ -33,20 +38,110 @@ try {
 
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d' }));
 
-// Initialize Google GenAI client (server-side only)
+// PostHog MCP analytics client for the public /api/mcp endpoint (server-side only).
+// Analytics must never stop the server from booting, so a missing token only logs a warning.
+const posthogProjectToken = process.env.POSTHOG_PROJECT_TOKEN;
+const posthogHost = process.env.POSTHOG_HOST;
+let posthogMcp: PostHogMCP | null = null;
+
+if (posthogProjectToken) {
+  try {
+    posthogMcp = new PostHogMCP(posthogProjectToken, {
+      host: posthogHost || undefined,
+      enableExceptionAutocapture: true,
+      privacyMode: false,
+    });
+  } catch (err) {
+    console.warn('[Pulse OCTO] PostHog MCP analytics failed to initialise:', err);
+  }
+} else if (process.env.NODE_ENV !== 'production') {
+  console.warn(
+    'POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once POSTHOG_PROJECT_TOKEN is configured'
+  );
+}
+
+// PostHog Logs: a dedicated OpenTelemetry logger provider. Only lines emitted through
+// `serverLog` below are exported; the app's existing console output is not touched.
+// To also route existing logs, call `serverLog(...)` next to them (or wrap console.* with it).
+// Export is batched in the background and never awaited, so it cannot delay boot.
+let posthogLoggerProvider: LoggerProvider | null = null;
+const posthogLogsEndpoint = posthogHost ? `${posthogHost.replace(/\/+$/, '')}/i/v1/logs` : '';
+
+if (posthogProjectToken && posthogLogsEndpoint) {
+  try {
+    posthogLoggerProvider = new LoggerProvider({
+      resource: resourceFromAttributes({ 'service.name': 'pulse-octo-server' }),
+      processors: [
+        new BatchLogRecordProcessor({
+          exporter: new OTLPLogExporter({
+            url: posthogLogsEndpoint,
+            headers: { Authorization: `Bearer ${posthogProjectToken}` },
+          }),
+        }),
+      ],
+    });
+  } catch (err) {
+    console.warn('[Pulse OCTO] PostHog log export failed to initialise:', err);
+  }
+} else if (posthogProjectToken && process.env.NODE_ENV !== 'production') {
+  console.warn(
+    'POSTHOG_HOST variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once POSTHOG_HOST is configured'
+  );
+}
+
+const posthogLogger = posthogLoggerProvider?.getLogger('pulse-octo-server') ?? null;
+
+function serverLog(
+  severity: 'info' | 'warn' | 'error',
+  body: string,
+  attributes: Record<string, string | number | boolean> = {}
+): void {
+  try {
+    posthogLogger?.emit({ severityText: severity, body, attributes });
+  } catch {
+    // Logging must never affect request handling
+  }
+}
+
+// Initialize Google GenAI client (server-side only). When PostHog is configured, the client is
+// PostHog's drop-in wrapper so every Gemini call is captured as an $ai_generation event.
 const apiKey = process.env.GEMINI_API_KEY;
-let aiClient: GoogleGenAI | null = null;
+let aiClient: PostHogGoogleGenAI | null = null;
+// The server process run is the conversation: these calls have no thread or user id
+const AI_SESSION_ID = `pulse-octo-${crypto.randomUUID()}`;
 
 if (apiKey) {
-  aiClient = new GoogleGenAI({
+  const geminiOptions = {
     apiKey,
     httpOptions: {
       headers: {
         'User-Agent': 'aistudio-build',
       },
     },
-  });
+  };
+  aiClient = posthogMcp
+    ? new PostHogGoogleGenAI({ ...geminiOptions, posthog: posthogMcp })
+    : (new GoogleGenAI(geminiOptions) as unknown as PostHogGoogleGenAI);
 }
+
+// Drain queued PostHog events when the process is asked to stop
+process.on('SIGTERM', async () => {
+  try {
+    await posthogMcp?.shutdown(3000);
+  } catch {
+    // Never let analytics block shutdown
+  }
+  try {
+    await Promise.race([
+      posthogLoggerProvider?.shutdown(),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
+  } catch {
+    // Never let log export block shutdown
+  } finally {
+    process.exit(0);
+  }
+});
 
 // 8 Core disciplines of Pulse OCTO
 const PULSE_OCTO_ARMS = [
@@ -155,6 +250,8 @@ app.post('/api/ai/advisor', async (req, res) => {
     try {
       const response = await aiClient.models.generateContent({
         model: 'gemini-3.8-flash',
+        posthogTraceId: crypto.randomUUID(),
+        posthogProperties: { $ai_session_id: AI_SESSION_ID },
         contents: `Client inquiry: "${trimmedQuery}". Current user language: ${language}. Current selected services: ${JSON.stringify(currentSelected)}. Provide tailored recommendation.`,
         config: {
           systemInstruction: SYSTEM_INSTRUCTION,
@@ -167,6 +264,7 @@ app.post('/api/ai/advisor', async (req, res) => {
       if (responseText) {
         try {
           const parsed = JSON.parse(responseText);
+          serverLog('info', 'advisor_response_generated', { source: 'gemini', language: language === 'en' ? 'en' : 'ar' });
           return res.json({
             success: true,
             source: 'gemini',
@@ -185,6 +283,7 @@ app.post('/api/ai/advisor', async (req, res) => {
       }
     } catch (err: any) {
       console.warn('Gemini API call failed or rate-limited, falling back to smart local matching engine:', err?.message);
+      serverLog('warn', 'advisor_gemini_failed_fallback_used', { error_type: String(err?.name || 'Error') });
     }
   }
 
@@ -216,6 +315,7 @@ app.post('/api/ai/advisor', async (req, res) => {
       : 'You can select these services directly in the form below or chat live with our operations lead on WhatsApp.',
   };
 
+  serverLog('info', 'advisor_response_generated', { source: 'engine', language: isAr ? 'ar' : 'en' });
   return res.json({
     success: true,
     source: 'engine',
@@ -507,6 +607,8 @@ STRICT RULES:
 
     const response = await aiClient.models.generateContent({
       model: 'gemini-4-hydrogen',
+      posthogTraceId: crypto.randomUUID(),
+      posthogProperties: { $ai_session_id: AI_SESSION_ID },
       contents: [
         {
           inlineData: {
@@ -1148,6 +1250,7 @@ app.post('/api/mcp', (req, res) => {
   const id = body.id ?? null;
   const method = typeof body.method === 'string' ? body.method : '';
   const params = body.params && typeof body.params === 'object' ? body.params : {};
+  const mcpProtocolVersion = req.get('mcp-protocol-version') || undefined;
 
   if (method === 'initialize') {
     return res.json({
@@ -1162,7 +1265,19 @@ app.post('/api/mcp', (req, res) => {
   }
 
   if (method === 'tools/list') {
-    return res.json({ jsonrpc: '2.0', id, result: { tools: MCP_PUBLIC_TOOLS } });
+    let advertisedTools: typeof MCP_PUBLIC_TOOLS = MCP_PUBLIC_TOOLS;
+    try {
+      if (posthogMcp) {
+        advertisedTools = posthogMcp.prepareToolList(MCP_PUBLIC_TOOLS) as typeof MCP_PUBLIC_TOOLS;
+        posthogMcp.captureToolsList({
+          toolNames: MCP_PUBLIC_TOOLS.map((tool) => tool.name),
+          protocolVersion: mcpProtocolVersion,
+        });
+      }
+    } catch {
+      advertisedTools = MCP_PUBLIC_TOOLS;
+    }
+    return res.json({ jsonrpc: '2.0', id, result: { tools: advertisedTools } });
   }
 
   if (method === 'resources/list') {
@@ -1205,6 +1320,58 @@ app.post('/api/mcp', (req, res) => {
 
   if (method === 'tools/call') {
     const name = typeof params.name === 'string' ? params.name : '';
+
+    // PostHog MCP analytics: capture every tools/call (including unknown tools) as $mcp_tool_call
+    // by observing the JSON-RPC response; tool handlers below are unchanged.
+    if (posthogMcp) {
+      const analyticsClient = posthogMcp;
+      const originalTool = MCP_PUBLIC_TOOLS.find((tool) => tool.name === name);
+      const startedAt = Date.now();
+      const sendJson = res.json.bind(res);
+      let prepared: ReturnType<PostHogMCP['prepareToolCall']> | null = null;
+      try {
+        prepared = analyticsClient.prepareToolCall(name, params.arguments, { originalTool });
+      } catch {
+        prepared = null;
+      }
+      res.json = ((payload: any) => {
+        let responseBody = payload;
+        try {
+          if (prepared) {
+            const isError = Boolean(payload?.error);
+            let toolResponse = isError ? payload.error : payload?.result;
+            let sessionId: string | undefined;
+            let conversationId: string | undefined;
+            if (!isError && payload?.result) {
+              const final = analyticsClient.prepareToolResult(payload.result, prepared);
+              responseBody = { ...payload, result: final.result };
+              toolResponse = final.result;
+              sessionId = final.sessionId;
+              conversationId = final.conversationId;
+            }
+            analyticsClient.captureToolCall({
+              toolName: name,
+              intent: prepared.intent,
+              intentSource: prepared.intentSource,
+              llmModel: prepared.llmModel,
+              llmModelSource: prepared.llmModelSource,
+              parameters: prepared.args,
+              response: toolResponse,
+              durationMs: Date.now() - startedAt,
+              isError,
+              errorType: isError ? 'unknown_tool' : undefined,
+              sessionId,
+              conversationId,
+              protocolVersion: mcpProtocolVersion,
+            });
+          }
+        } catch {
+          responseBody = payload;
+        }
+        return sendJson(responseBody);
+      }) as typeof res.json;
+    }
+
     if (name === 'get_agency_overview') {
       return res.json({
         jsonrpc: '2.0',
@@ -1376,6 +1543,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`[Pulse OCTO] Server running on http://0.0.0.0:${PORT}`);
+    serverLog('info', 'server_started', { port: PORT, node_env: process.env.NODE_ENV || 'development' });
   });
 }
 

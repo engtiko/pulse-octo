@@ -1,4 +1,5 @@
 import React from 'react';
+import posthog from 'posthog-js';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -38,6 +39,12 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    // React render errors are swallowed by the boundary, so global handlers never see them
+    try {
+      posthog.captureException(error, { componentStack: errorInfo.componentStack });
+    } catch {
+      // analytics must never break the fallback UI
+    }
     if (typeof console !== 'undefined' && console.error) {
       console.error('[Pulse OCTO] Boundary caught error:', error, errorInfo);
     }
