@@ -676,6 +676,10 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
+              // Keep the optional analytics SDK and its new dependencies out of the initial vendor bundle.
+              if (['posthog-js', '@posthog', 'core-js', 'dompurify', 'preact', 'web-vitals-soft-navs'].some(pkg => id.replaceAll(String.fromCharCode(92), '/').includes('/node_modules/' + pkg + '/'))) {
+                return 'vendor-posthog';
+              }
               if (id.includes('/three/') || id.includes('three')) {
                 return 'vendor-three';
               }

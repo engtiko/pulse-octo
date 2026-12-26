@@ -9,6 +9,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { registerPulseOctoWebMcpTools } from './utils/webMcp';
 import './index.css';
+import { initPostHog } from './utils/posthog';
 
 // Register WebMCP tools immediately on page load for in-browser AI agents
 registerPulseOctoWebMcpTools();
@@ -39,3 +40,14 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>,
 );
+
+// Optional, asynchronously loaded analytics for the public production site.
+const startPostHog = () => {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => void initPostHog(), { timeout: 2000 });
+  } else {
+    setTimeout(() => void initPostHog(), 0);
+  }
+};
+if (document.readyState === 'complete') startPostHog();
+else window.addEventListener('load', startPostHog, { once: true });
