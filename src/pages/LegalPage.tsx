@@ -88,6 +88,20 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode, onNavigate }) => {
                       : 'Contact details submitted through our website or WhatsApp are used solely to respond to your project inquiries and prepare tailored proposals, and are never sold or shared with third parties.'}
                   </p>
                 </div>
+                <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                  <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#c9b3ff] shrink-0" />
+                    <span>{isAr ? '٤. تحليلات استخدام الموقع' : '4. Website usage analytics'}</span>
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#a39bb5]">
+                    {isAr
+                      ? 'نستخدم PostHog في المنطقة الأوروبية لقياس زيارات الصفحات والتفاعل مع خدمات الموقع وروابط التواصل. لا يضع PostHog ملفات تعريف ارتباط أو يسجل جلسات الزوار في هذا الإعداد، ولا نرسل محتوى النماذج أو نصوص العناصر أو عناوين الصفحات التي تحتوي على بيانات الاستعلام. يستخدم المزود معرّفاً مشتقاً على الخادم لقياس الاستخدام دون تخزين عنوان IP الخام في الأحداث. نحترم إشارات عدم التتبع وإعداد Global Privacy Control. هذا الوصف خاص بـ PostHog ولا يغير إعدادات أدوات القياس الأخرى.'
+                      : 'We use PostHog in the EU region to measure page visits, service interactions, and contact-link clicks. In this configuration PostHog does not set cookies or record visitor sessions, and we do not send form contents, element text, or URL query parameters. The provider derives a server-side identifier to measure usage without storing raw IP addresses in events. We respect Do Not Track and Global Privacy Control signals. This description applies to PostHog and does not change the settings of other measurement tools.'}
+                  </p>
+                  <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer" className="text-xs text-[#c9b3ff] hover:text-white">
+                    {isAr ? 'سياسة خصوصية PostHog' : 'PostHog privacy policy'}
+                  </a>
+                </div>
               </>
             ) : (
               <>
