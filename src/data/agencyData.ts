@@ -1678,6 +1678,153 @@ export const PROJECTS_DATA: ProjectItem[] = [
  descriptionEn: 'Official boutique limestone header showcasing the sculpted 3D burgundy-and-gold Athar emblem overlooking draped couture curtains.'
  }
  ]
+ },
+ {
+ id: 'elredeny',
+ slug: 'elredeny',
+ title: 'شركة الرديني (El Redeny CNC)',
+ titleEn: 'El Redeny Co. (ELREDENY CNC)',
+ category: 'نظام CRM سحابي وموقع إلكتروني صناعي',
+ categoryEn: 'Enterprise CRM System & Industrial Website',
+ tag: 'ماكينات CNC ومستلزمات الاسطمبات',
+ tagEn: 'CNC Machinery & Mold Tooling',
+ summary: 'شراكة تقنية متكاملة مع شركة الرديني (ELREDENY CNC) الرائدة في توريد ماكينات الـ CNC ومستلزمات القوالب والاسطمبات والعدد الصناعية: قمنا بتطوير وبناء نظام CRM سحابي مخصص لإدارة المبيعات والعملاء وعروض الأسعار (crm.elredeny.com)، وجارٍ حالياً استكمال وإطلاق الموقع الإلكتروني والكتالوج الصناعي ثنائي اللغة (elredeny.com) الذي يغطي 8 قطاعات هندسية متخصصة.',
+ summaryEn: 'End-to-end technology partnership with El Redeny Co. (ELREDENY CNC), a premier supplier of CNC milling & turning centers, mold & die accessories, and precision tooling: engineered a custom cloud Sales & CRM platform (crm.elredeny.com) alongside an in-progress bilingual industrial website and digital catalog (elredeny.com) spanning 8 specialized divisions.',
+ heroImage: '/assets/elredeny/elredeny-web.png',
+ logo: '/assets/elredeny/elredeny-logo.png',
+ websiteUrl: 'https://elredeny.com',
+ brandColors: [
+   { hex: '#D4AF37', name: 'ذهبي صناعي', nameEn: 'Industrial Gold' },
+   { hex: '#E7BD64', name: 'ذهبي لامع', nameEn: 'Luminous Gold' },
+   { hex: '#0E0904', name: 'أسود فحمي', nameEn: 'Forged Void' },
+   { hex: '#151210', name: 'أوبسيديان معدني', nameEn: 'Metallic Obsidian' }
+ ],
+ gallery: [
+   '/assets/elredeny/elredeny-web.png',
+   '/assets/elredeny/elredeny-crm.png',
+   '/assets/elredeny/elredeny-logo.png'
+ ],
+ client: 'شركة الرديني (El Redeny CNC)',
+ clientEn: 'El Redeny Co. (ELREDENY CNC)',
+ duration: 'تطوير نظام CRM + موقع قيد الاستكمال',
+ durationEn: 'Live CRM System + Website In Progress',
+ location: 'جمهورية مصر العربية',
+ locationEn: 'Egypt',
+ year: '2026',
+ metricHighlight: {
+   value: 'CRM + Web',
+   label: 'منظومة مبيعات سحابية وموقع صناعي',
+   labelEn: 'Cloud CRM & Industrial Web Portal'
+ },
+ metricsRow: {
+   val1: 'CRM حي',
+   lbl1: 'crm.elredeny.com',
+   lbl1En: 'crm.elredeny.com',
+   val2: '8 قطاعات',
+   lbl2: 'كتالوج CNC رقمي',
+   lbl2En: 'CNC Divisions Catalog',
+   val3: 'قيد الاستكمال',
+   lbl3: 'elredeny.com',
+   lbl3En: 'elredeny.com (WIP)'
+ },
+ scopeOfWork: [
+   'تصميم وبرمجة نظام إدارة المبيعات والعملاء السحابي (crm.elredeny.com) بهوية الشركة وألوانها',
+   'دعم كامل للغتين العربية والإنجليزية والوضع الليلي والنهاري داخل نظام الـ CRM والموقع',
+   'تطوير الموقع الإلكتروني والكتالوج الصناعي الرقمي (elredeny.com — جارٍ استكماله)',
+   'هيكلة 8 قطاعات هندسية متخصصة (ماكينات CNC، مستلزمات الاسطمبات، فصوص الكربيد، أسلاك EDM، التلميع، القياس، التثبيت، والتشغيل بالطلب)',
+   'ربط مباشر لطلبات عروض الأسعار عبر واتساب وبريد المبيعات الرسمي للشركة'
+ ],
+ scopeOfWorkEn: [
+   'Custom design & engineering of the cloud Sales & CRM system (crm.elredeny.com)',
+   'Full Arabic/English bilingual support and Light/Dark theme switching across CRM & Web',
+   'Building the industrial website & digital product catalog (elredeny.com — currently in progress)',
+   'Structuring 8 specialized CNC & tooling divisions with direct B2B WhatsApp quotation workflows',
+   'Seamless brand alignment using El Redeny’s signature dark-gold industrial identity'
+ ],
+ challenge: 'رقمنة عمليات المبيعات ومتابعة عملاء المصانع لقطاع ماكينات الـ CNC ومستلزمات الاسطمبات عبر نظام CRM مخصص وسريع، بالتوازي مع بناء واجهة إلكترونية احترافية تعرض القطاعات الهندسية الثمانية وتسهل طلب عروض الأسعار B2B.',
+ challengeEn: 'Digitizing B2B industrial sales and factory client tracking for CNC machinery and mold tooling via a bespoke CRM portal, while building an authoritative bilingual web catalog covering 8 technical divisions.',
+ solution: 'تم بناء وتشغيل بوابة الـ CRM السحابية (crm.elredeny.com) بهوية داكنة وذهبية فاخرة تدعم العربية والإنجليزية، ويجري حالياً استكمال الموقع الإلكتروني الرسمي (elredeny.com) ليجمع بين استعراض الماكينات والكتالوج وطلبات عروض الأسعار الفورية.',
+ solutionEn: 'Engineered and launched the cloud CRM portal (crm.elredeny.com) with a tailored dark-gold bilingual interface, alongside the actively progressing official website (elredeny.com) uniting CNC showcases, digital catalogs, and instant B2B quotes.',
+ stats: [
+   { label: 'نظام الـ CRM السحابي', labelEn: 'Cloud CRM Portal', value: 'مفعّل', sublabel: 'crm.elredeny.com يعمل بكفاءة', sublabelEn: 'Live on crm.elredeny.com' },
+   { label: 'الموقع الإلكتروني', labelEn: 'Official Website', value: 'قيد الاستكمال', sublabel: 'elredeny.com تحت التطوير النهائي', sublabelEn: 'elredeny.com in final build' },
+   { label: 'القطاعات الصناعية', labelEn: 'Industrial Divisions', value: '8 قطاعات', sublabel: 'ماكينات CNC، اسطمبات، كربيد وقياس', sublabelEn: 'CNC, Molds, Carbide & Metrology' },
+   { label: 'اللغات والواجهات', labelEn: 'Bilingual & Themes', value: 'AR / EN', sublabel: 'دعم الوضع الليلي والنهاري', sublabelEn: 'Light & Dark Mode Supported' }
+ ],
+ deliverables: [
+   'نظام إدارة المبيعات والعملاء السحابي (crm.elredeny.com)',
+   'الموقع الإلكتروني والكتالوج الرقمي (elredeny.com — جارٍ استكماله)',
+   'واجهة ثنائية اللغة (عربي / إنجليزي) مع الوضع الليلي والنهاري',
+   'نظام طلب عروض الأسعار السريع B2B المرتبط بواتساب المبيعات'
+ ],
+ deliverablesEn: [
+   'Custom Cloud Sales & CRM Platform (crm.elredeny.com)',
+   'Bilingual Industrial Website & Catalog (elredeny.com — In Progress)',
+   'Arabic/English Interface with Light & Dark Theme Toggle',
+   'Direct B2B WhatsApp & Sales Desk Quotation Flow'
+ ],
+ techStack: [
+   {
+     name: 'Custom Cloud CRM Architecture',
+     category: 'أنظمة الأعمال والـ CRM',
+     iconName: 'Code2',
+     description: 'تطوير بوابة CRM مخصصة لإدارة المبيعات والعملاء بواجهة سريعة وآمنة مع حفظ الجلسة ودعم كامل للغتين.',
+     descriptionEn: 'Bespoke Sales & CRM web portal engineered for industrial B2B workflows with bilingual UI.'
+   },
+   {
+     name: 'Bilingual Industrial Web Catalog',
+     category: 'تطوير المواقع وتجربة المستخدم',
+     iconName: 'Zap',
+     description: 'تصميم وبرمجة موقع صناعي متجاوب يعرض 8 قطاعات من ماكينات CNC والعدد مع ربط فوري لطلبات التسعير.',
+     descriptionEn: 'Responsive dark-gold industrial website showcasing 8 CNC & mold tooling divisions with instant B2B quotes.'
+   }
+ ],
+ assetShowcase: [
+   {
+     url: '/assets/elredeny/elredeny-web.png',
+     title: 'الموقع الإلكتروني الرسمي — elredeny.com (جارٍ استكماله)',
+     titleEn: 'Official Industrial Website — elredeny.com (In Progress)',
+     type: 'storefront',
+     description: 'واجهة الموقع الصناعي ثنائي اللغة لاستعراض ماكينات الـ CNC ومستلزمات الاسطمبات والقطاعات الثمانية وطلب عروض الأسعار.',
+     descriptionEn: 'Bilingual dark-gold industrial website showcasing CNC machinery, mold supplies, 8 divisions, and direct B2B quotation.'
+   },
+   {
+     url: '/assets/elredeny/elredeny-crm.png',
+     title: 'نظام إدارة المبيعات والعملاء — crm.elredeny.com',
+     titleEn: 'Sales & CRM Management Portal — crm.elredeny.com',
+     type: 'storefront',
+     description: 'بوابة الـ CRM السحابية المخصصة لفريق مبيعات شركة الرديني بواجهة عربية/إنجليزية ووضع ليلي ونهاري.',
+     descriptionEn: 'Custom cloud CRM portal built for El Redeny’s sales team with Arabic/English toggle and light/dark themes.'
+   },
+   {
+     url: '/assets/elredeny/elredeny-logo.png',
+     title: 'الشعار الذهبي الرسمي لشركة الرديني CNC',
+     titleEn: 'Official Gold Emblem — El Redeny CNC',
+     type: 'brand',
+     description: 'الشعار الرسمي المعتمد لشركة الرديني المتكامل عبر الموقع الإلكتروني ونظام الـ CRM.',
+     descriptionEn: 'Official gold emblem integrated across both the El Redeny website and CRM platform.'
+   }
+ ],
+ externalPostLinks: [
+   {
+     id: 'elredeny-crm-link',
+     title: 'بوابة نظام المبيعات وإدارة العملاء (CRM) — crm.elredeny.com',
+     titleEn: 'Cloud Sales & CRM Portal — crm.elredeny.com',
+     platform: 'Website',
+     url: 'https://crm.elredeny.com',
+     tag: 'نظام CRM مفعّل',
+     tagEn: 'Live CRM System'
+   },
+   {
+     id: 'elredeny-web-link',
+     title: 'الموقع الإلكتروني الرسمي — elredeny.com (قيد الاستكمال)',
+     titleEn: 'Official Website — elredeny.com (In Progress)',
+     platform: 'Website',
+     url: 'https://elredeny.com',
+     tag: 'الموقع قيد الاستكمال',
+     tagEn: 'Website In Progress'
+   }
+ ]
  }
 ];
 
@@ -3737,6 +3884,153 @@ export const PROJECTS_DATA_EN: ProjectItem[] = [
  description: 'Warm limestone atelier key visual showcasing the sculpted 3D burgundy-and-gold Athar emblem overlooking draped couture curtains.',
  descriptionEn: 'Warm limestone atelier key visual showcasing the sculpted 3D burgundy-and-gold Athar emblem overlooking draped couture curtains.'
  }
+ ]
+ },
+ {
+ id: 'elredeny',
+ slug: 'elredeny',
+ title: 'El Redeny Co. (ELREDENY CNC)',
+ titleEn: 'El Redeny Co. (ELREDENY CNC)',
+ category: 'Enterprise CRM System & Industrial Website',
+ categoryEn: 'Enterprise CRM System & Industrial Website',
+ tag: 'CNC Machinery & Mold Tooling',
+ tagEn: 'CNC Machinery & Mold Tooling',
+ summary: 'End-to-end technology partnership with El Redeny Co. (ELREDENY CNC), a premier supplier of CNC milling & turning centers, mold & die accessories, and precision tooling: engineered a custom cloud Sales & CRM platform (crm.elredeny.com) alongside an in-progress bilingual industrial website and digital catalog (elredeny.com) spanning 8 specialized divisions.',
+ summaryEn: 'End-to-end technology partnership with El Redeny Co. (ELREDENY CNC), a premier supplier of CNC milling & turning centers, mold & die accessories, and precision tooling: engineered a custom cloud Sales & CRM platform (crm.elredeny.com) alongside an in-progress bilingual industrial website and digital catalog (elredeny.com) spanning 8 specialized divisions.',
+ heroImage: '/assets/elredeny/elredeny-web.png',
+ logo: '/assets/elredeny/elredeny-logo.png',
+ websiteUrl: 'https://elredeny.com',
+ brandColors: [
+   { hex: '#D4AF37', name: 'Industrial Gold', nameEn: 'Industrial Gold' },
+   { hex: '#E7BD64', name: 'Luminous Gold', nameEn: 'Luminous Gold' },
+   { hex: '#0E0904', name: 'Forged Void', nameEn: 'Forged Void' },
+   { hex: '#151210', name: 'Metallic Obsidian', nameEn: 'Metallic Obsidian' }
+ ],
+ gallery: [
+   '/assets/elredeny/elredeny-web.png',
+   '/assets/elredeny/elredeny-crm.png',
+   '/assets/elredeny/elredeny-logo.png'
+ ],
+ client: 'El Redeny Co. (ELREDENY CNC)',
+ clientEn: 'El Redeny Co. (ELREDENY CNC)',
+ duration: 'Live CRM System + Website In Progress',
+ durationEn: 'Live CRM System + Website In Progress',
+ location: 'Egypt',
+ locationEn: 'Egypt',
+ year: '2026',
+ metricHighlight: {
+   value: 'CRM + Web',
+   label: 'Cloud CRM & Industrial Web Portal',
+   labelEn: 'Cloud CRM & Industrial Web Portal'
+ },
+ metricsRow: {
+   val1: 'Live CRM',
+   lbl1: 'crm.elredeny.com',
+   lbl1En: 'crm.elredeny.com',
+   val2: '8 Divisions',
+   lbl2: 'CNC Digital Catalog',
+   lbl2En: 'CNC Digital Catalog',
+   val3: 'In Progress',
+   lbl3: 'elredeny.com',
+   lbl3En: 'elredeny.com'
+ },
+ scopeOfWork: [
+   'Custom design & engineering of the cloud Sales & CRM system (crm.elredeny.com)',
+   'Full Arabic/English bilingual support and Light/Dark theme switching across CRM & Web',
+   'Building the industrial website & digital product catalog (elredeny.com — currently in progress)',
+   'Structuring 8 specialized CNC & tooling divisions with direct B2B WhatsApp quotation workflows',
+   'Seamless brand alignment using El Redeny’s signature dark-gold industrial identity'
+ ],
+ scopeOfWorkEn: [
+   'Custom design & engineering of the cloud Sales & CRM system (crm.elredeny.com)',
+   'Full Arabic/English bilingual support and Light/Dark theme switching across CRM & Web',
+   'Building the industrial website & digital product catalog (elredeny.com — currently in progress)',
+   'Structuring 8 specialized CNC & tooling divisions with direct B2B WhatsApp quotation workflows',
+   'Seamless brand alignment using El Redeny’s signature dark-gold industrial identity'
+ ],
+ challenge: 'Digitizing B2B industrial sales and factory client tracking for CNC machinery and mold tooling via a bespoke CRM portal, while building an authoritative bilingual web catalog covering 8 technical divisions.',
+ challengeEn: 'Digitizing B2B industrial sales and factory client tracking for CNC machinery and mold tooling via a bespoke CRM portal, while building an authoritative bilingual web catalog covering 8 technical divisions.',
+ solution: 'Engineered and launched the cloud CRM portal (crm.elredeny.com) with a tailored dark-gold bilingual interface, alongside the actively progressing official website (elredeny.com) uniting CNC showcases, digital catalogs, and instant B2B quotes.',
+ solutionEn: 'Engineered and launched the cloud CRM portal (crm.elredeny.com) with a tailored dark-gold bilingual interface, alongside the actively progressing official website (elredeny.com) uniting CNC showcases, digital catalogs, and instant B2B quotes.',
+ stats: [
+   { label: 'Cloud CRM Portal', labelEn: 'Cloud CRM Portal', value: 'Live', sublabel: 'Running on crm.elredeny.com', sublabelEn: 'Running on crm.elredeny.com' },
+   { label: 'Official Website', labelEn: 'Official Website', value: 'In Progress', sublabel: 'elredeny.com under active build', sublabelEn: 'elredeny.com under active build' },
+   { label: 'Industrial Divisions', labelEn: 'Industrial Divisions', value: '8 Sectors', sublabel: 'CNC, Molds, Carbide & Metrology', sublabelEn: 'CNC, Molds, Carbide & Metrology' },
+   { label: 'Languages & UI', labelEn: 'Languages & UI', value: 'AR / EN', sublabel: 'Light & Dark Mode Supported', sublabelEn: 'Light & Dark Mode Supported' }
+ ],
+ deliverables: [
+   'Custom Cloud Sales & CRM Platform (crm.elredeny.com)',
+   'Bilingual Industrial Website & Catalog (elredeny.com — In Progress)',
+   'Arabic/English Interface with Light & Dark Theme Toggle',
+   'Direct B2B WhatsApp & Sales Desk Quotation Flow'
+ ],
+ deliverablesEn: [
+   'Custom Cloud Sales & CRM Platform (crm.elredeny.com)',
+   'Bilingual Industrial Website & Catalog (elredeny.com — In Progress)',
+   'Arabic/English Interface with Light & Dark Theme Toggle',
+   'Direct B2B WhatsApp & Sales Desk Quotation Flow'
+ ],
+ techStack: [
+   {
+     name: 'Custom Cloud CRM Architecture',
+     category: 'Enterprise Software & CRM',
+     iconName: 'Code2',
+     description: 'Bespoke Sales & CRM web portal engineered for industrial B2B workflows with bilingual UI.',
+     descriptionEn: 'Bespoke Sales & CRM web portal engineered for industrial B2B workflows with bilingual UI.'
+   },
+   {
+     name: 'Bilingual Industrial Web Catalog',
+     category: 'Web Development & UX',
+     iconName: 'Zap',
+     description: 'Responsive dark-gold industrial website showcasing 8 CNC & mold tooling divisions with instant B2B quotes.',
+     descriptionEn: 'Responsive dark-gold industrial website showcasing 8 CNC & mold tooling divisions with instant B2B quotes.'
+   }
+ ],
+ assetShowcase: [
+   {
+     url: '/assets/elredeny/elredeny-web.png',
+     title: 'Official Industrial Website — elredeny.com (In Progress)',
+     titleEn: 'Official Industrial Website — elredeny.com (In Progress)',
+     type: 'storefront',
+     description: 'Bilingual dark-gold industrial website showcasing CNC machinery, mold supplies, 8 divisions, and direct B2B quotation.',
+     descriptionEn: 'Bilingual dark-gold industrial website showcasing CNC machinery, mold supplies, 8 divisions, and direct B2B quotation.'
+   },
+   {
+     url: '/assets/elredeny/elredeny-crm.png',
+     title: 'Sales & CRM Management Portal — crm.elredeny.com',
+     titleEn: 'Sales & CRM Management Portal — crm.elredeny.com',
+     type: 'storefront',
+     description: 'Custom cloud CRM portal built for El Redeny’s sales team with Arabic/English toggle and light/dark themes.',
+     descriptionEn: 'Custom cloud CRM portal built for El Redeny’s sales team with Arabic/English toggle and light/dark themes.'
+   },
+   {
+     url: '/assets/elredeny/elredeny-logo.png',
+     title: 'Official Gold Emblem — El Redeny CNC',
+     titleEn: 'Official Gold Emblem — El Redeny CNC',
+     type: 'brand',
+     description: 'Official gold emblem integrated across both the El Redeny website and CRM platform.',
+     descriptionEn: 'Official gold emblem integrated across both the El Redeny website and CRM platform.'
+   }
+ ],
+ externalPostLinks: [
+   {
+     id: 'elredeny-crm-link',
+     title: 'Cloud Sales & CRM Portal — crm.elredeny.com',
+     titleEn: 'Cloud Sales & CRM Portal — crm.elredeny.com',
+     platform: 'Website',
+     url: 'https://crm.elredeny.com',
+     tag: 'Live CRM System',
+     tagEn: 'Live CRM System'
+   },
+   {
+     id: 'elredeny-web-link',
+     title: 'Official Website — elredeny.com (In Progress)',
+     titleEn: 'Official Website — elredeny.com (In Progress)',
+     platform: 'Website',
+     url: 'https://elredeny.com',
+     tag: 'Website In Progress',
+     tagEn: 'Website In Progress'
+   }
  ]
  }
 ];

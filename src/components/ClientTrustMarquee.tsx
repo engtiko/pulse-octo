@@ -88,6 +88,18 @@ export const CLIENT_TRUST_LOGOS: ClientLogoItem[] = [
     logo: '/assets/aistudio/Logo_AThar_52ab6b2b.jpg',
     projectSlug: 'athar',
   },
+  {
+    id: 'elredeny',
+    nameAr: 'شركة الرديني (El Redeny CNC)',
+    nameEn: 'El Redeny Co. (ELREDENY CNC)',
+    sectorAr: 'ماكينات CNC ومستلزمات الاسطمبات',
+    sectorEn: 'CNC Machinery & Mold Tooling',
+    deliverableAr: 'نظام CRM سحابي وموقع صناعي',
+    deliverableEn: 'Cloud CRM & Industrial Website',
+    logo: '/assets/elredeny/elredeny-logo.png',
+    websiteUrl: 'https://elredeny.com',
+    projectSlug: 'elredeny',
+  },
 ];
 
 interface ClientTrustMarqueeProps {

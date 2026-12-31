@@ -156,6 +156,20 @@ function getGlassDoorStyle(project: ProjectItem) {
         badgeTextClass: 'text-[#F4ECE0]',
         accentDotColor: '#C8A46B',
       };
+    case 'elredeny':
+      return {
+        isSolidBrandBg: true,
+        doorBgClass:
+          'bg-[#0e0904]/95 hover:bg-[#151008] backdrop-blur-2xl',
+        borderClass:
+          'border-[#D4AF37]/35 hover:border-[#E7BD64]/75',
+        topRimClass:
+          'via-[#E7BD64]/70',
+        ambientGlowStyle:
+          'radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.20), rgba(14, 9, 4, 0.96) 72%)',
+        badgeTextClass: 'text-[#F7E6C4]',
+        accentDotColor: '#D4AF37',
+      };
     case 'adamco':
       return {
         isSolidBrandBg: false,
@@ -198,6 +212,12 @@ function getExecutedDisciplines(proj: ProjectItem, isAr: boolean): string[] {
     list.push(isAr ? 'الشعار والهيدر' : 'Logo & Header');
     list.push(isAr ? 'دليل الهوية PDF' : 'Brand Book PDF');
     list.push(isAr ? 'أزياء محجبات مصرية 100%' : '100% Egyptian Modest Fashion');
+    return list;
+  }
+
+  if (proj.id === 'elredeny') {
+    list.push(isAr ? 'نظام CRM سحابي' : 'Cloud CRM System');
+    list.push(isAr ? 'موقع إلكتروني (قيد الاستكمال)' : 'Website (In Progress)');
     return list;
   }
 

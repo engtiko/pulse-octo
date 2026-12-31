@@ -101,6 +101,18 @@ export const TRUST_PARTNERS: TrustPartner[] = [
     projectSlug: 'athar',
   },
   {
+    id: 'elredeny',
+    nameAr: 'شركة الرديني (El Redeny CNC)',
+    nameEn: 'El Redeny Co. (ELREDENY CNC)',
+    categoryAr: 'ماكينات CNC ومستلزمات الاسطمبات والعدد',
+    categoryEn: 'CNC Machinery & Precision Mold Tooling',
+    logo: '/assets/elredeny/elredeny-logo.png',
+    type: 'client',
+    badgeAr: 'نظام CRM وموقع إلكتروني',
+    badgeEn: 'Cloud CRM & Website',
+    projectSlug: 'elredeny',
+  },
+  {
     id: 'salla',
     nameAr: 'منصة سلة (Salla)',
     nameEn: 'Salla E-Commerce',
